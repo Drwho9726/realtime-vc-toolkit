@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+checkpoints/
+outputs/
+logs/
+
+voices/*.wav
+!voices/README.md
+
+config.yaml
+.env
+
+# generated/downloaded test audio
+*.part
+wheels/
+
+build/
+dist/
+*.egg-info/

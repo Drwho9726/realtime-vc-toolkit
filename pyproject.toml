@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "realtime-vc-toolkit"
+version = "0.1.0"
+description = "Reusable realtime audio-to-audio voice conversion toolkit (Seed-VC)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-only" }
+authors = [{ name = "Drwho9726" }]
+keywords = ["voice-conversion", "voice-cloning", "realtime", "seed-vc"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: Microsoft :: Windows",
+]
+dependencies = [
+    "numpy==1.26.4",
+    "soundfile>=0.12.1",
+    "sounddevice>=0.5.0",
+    "seed-vc==0.4.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+realtime-vc = "realtime_vc_toolkit.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

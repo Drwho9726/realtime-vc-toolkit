@@ -1,0 +1,22 @@
+# 实时零样本声音转换（Seed-VC V1 realtime）
+# 输入音频 -> 目标音色音频；不经过 ASR/LLM/TTS。
+
+vc:
+  ref_audio: "voices/reference.wav"
+  diffusion_steps: 10
+  inference_cfg_rate: 0.7
+  fp16: true
+  block_seconds: 0.25       # 每块音频；越小延迟越低，但对推理速度要求越高
+  crossfade_seconds: 0.04
+  extra_context_seconds: 2.5
+  extra_dit_seconds: 0.5
+  extra_right_seconds: 0.02
+  max_prompt_seconds: 3.0
+
+audio:
+  input_device: ""          # 空 = 系统默认麦克风
+  output_device: "CABLE Input"  # VB-CABLE 播放端；本地试听可留空
+
+paths:
+  cache_dir: "checkpoints"
+  output_dir: "outputs"
